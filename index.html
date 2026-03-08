@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>学术风个人简历主页</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      gap: 20px;
+    }
+
+    .brand h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .brand p {
+      color: #64748b;
+      margin-top: 4px;
+      font-size: 0.95rem;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.95rem;
+      color: #475569;
+    }
+
+    nav a:hover {
+      color: #0f172a;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 28px;
+      padding: 40px 0 24px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .hero-main {
+      padding: 42px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .hero-main h2 {
+      font-size: 3.1rem;
+      line-height: 1.15;
+      color: #0f172a;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-main p {
+      color: #475569;
+      font-size: 1.05rem;
+      line-height: 1.9;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: #0f172a;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-secondary:hover {
+      background: #f8fafc;
+    }
+
+    .hero-side {
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .logo-box {
+      width: 88px;
+      height: 88px;
+      border-radius: 20px;
+      background: #f1f5f9;
+      border: 1px dashed #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .logo-box img,
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar {
+      width: 156px;
+      height: 156px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      font-size: 1rem;
+      overflow: hidden;
+      border: 4px solid #ffffff;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .hero-side h3 {
+      margin-top: 18px;
+      font-size: 1.25rem;
+      color: #0f172a;
+    }
+
+    .hero-side p {
+      color: #64748b;
+      margin-top: 6px;
+      font-size: 0.95rem;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 28px;
+      padding: 12px 0 48px;
+    }
+
+    aside {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .side-card,
+    .section-card {
+      padding: 28px;
+    }
+
+    .side-card h4,
+    .section-card h3 {
+      color: #0f172a;
+      margin-bottom: 16px;
+    }
+
+    .side-card h4 {
+      font-size: 1.1rem;
+    }
+
+    .side-card p,
+    .side-card a,
+    .section-card p,
+    .section-card li {
+      color: #475569;
+      font-size: 0.97rem;
+    }
+
+    .side-info p {
+      margin-bottom: 10px;
+    }
+
+    .side-info strong {
+      color: #0f172a;
+    }
+
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .side-nav a:hover {
+      color: #0f172a;
+    }
+
+    main .sections {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .section-card h3 {
+      font-size: 1.7rem;
+    }
+
+    .research-grid,
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .mini-card h5 {
+      color: #0f172a;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .timeline-item,
+    .project-item,
+    .pub-item {
+      padding: 14px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .timeline-item:last-child,
+    .project-item:last-child,
+    .pub-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .timeline-item {
+      border-left: 4px solid #cbd5e1;
+      padding-left: 16px;
+    }
+
+    .item-title {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .item-sub,
+    .item-meta {
+      margin-top: 4px;
+      color: #64748b;
+      font-size: 0.92rem;
+    }
+
+    .project-head,
+    .pub-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .pub-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .pub-link-btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .pub-link-btn:hover {
+      background: #dbeafe;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skill-tag {
+      padding: 9px 15px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+
+    .contact {
+      background: #0f172a;
+      color: white;
+    }
+
+    .contact p {
+      color: #cbd5e1;
+      margin-bottom: 10px;
+    }
+
+    .contact strong {
+      color: #ffffff;
+    }
+
+    footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.92rem;
+      padding: 0 0 40px;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .content-grid,
+      .research-grid,
+      .awards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .hero-main h2 {
+        font-size: 2.35rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-main,
+      .hero-side,
+      .side-card,
+      .section-card {
+        padding: 22px;
+      }
+
+      .hero-main h2 {
+        font-size: 2rem;
+      }
+
+      .brand h1 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <h1>示例</h1>
+        <p>示例</p>
+      </div>
+      <nav>
+        <a href="#about">简介</a>
+        <a href="#research">研究</a>
+        <a href="#education">教育</a>
+        <a href="#projects">项目</a>
+        <a href="#publications">成果</a>
+        <a href="#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="hero">
+      <div class="card hero-main">
+        <div class="tag">Academic Profile</div>
+        <h2>示例</h2>
+        <p>示例</p>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="#contact">联系我</a>
+          <a class="btn btn-secondary" href="#publications">查看成果</a>
+        </div>
+      </div>
+
+      <div class="card hero-side">
+        <div class="logo-box">
+          <!-- 将 src 替换为你的学校 logo 路径 -->
+          <!-- <img src="images/school-logo.png" alt="学校Logo" /> -->
+          学校Logo
+        </div>
+        <div class="avatar">
+          <!-- 将 src 替换为你的头像路径 -->
+          <!-- <img src="images/avatar.jpg" alt="个人头像" /> -->
+          头像
+        </div>
+        <h3>示例</h3>
+        <p>示例</p>
+        <p>示例</p>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <aside>
+        <div class="card side-card">
+          <h4>基本信息</h4>
+          <div class="side-info">
+            <p><strong>单位：</strong>示例</p>
+            <p><strong>职称：</strong>示例</p>
+            <p><strong>研究领域：</strong>示例</p>
+            <p><strong>邮箱：</strong>示例</p>
+          </div>
+        </div>
+
+        <div class="card side-card">
+          <h4>快速导航</h4>
+          <div class="side-nav">
+            <a href="#about">个人简介</a>
+            <a href="#research">研究方向</a>
+            <a href="#education">教育经历</a>
+            <a href="#projects">科研项目</a>
+            <a href="#publications">论文成果</a>
+            <a href="#awards">获奖荣誉</a>
+            <a href="#skills">专业技能</a>
+            <a href="#service">学术服务</a>
+            <a href="#contact">联系方式</a>
+          </div>
+        </div>
+      </aside>
+
+      <main class="sections">
+        <section id="about" class="card section-card">
+          <h3>个人简介</h3>
+          <p>示例</p>
+        </section>
+
+        <section id="research" class="card section-card">
+          <h3>研究方向</h3>
+          <div class="research-grid">
+            <div class="mini-card">
+              <h5>示例</h5>
+              <p>示例</p>
+            </div>
+            <div class="mini-card">
+              <h5>示例</h5>
+              <p>示例</p>
+            </div>
+            <div class="mini-card">
+              <h5>示例</h5>
+              <p>示例</p>
+            </div>
+            <div class="mini-card">
+              <h5>示例</h5>
+              <p>示例</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="education" class="card section-card">
+          <h3>教育经历</h3>
+          <div class="timeline-item">
+            <div class="item-title">示例</div>
+            <div class="item-sub">示例</div>
+            <div class="item-meta">示例</div>
+          </div>
+          <div class="timeline-item">
+            <div class="item-title">示例</div>
+            <div class="item-sub">示例</div>
+            <div class="item-meta">示例</div>
+          </div>
+          <div class="timeline-item">
+            <div class="item-title">示例</div>
+            <div class="item-sub">示例</div>
+            <div class="item-meta">示例</div>
+          </div>
+        </section>
+
+        <section id="projects" class="card section-card">
+          <h3>科研项目</h3>
+          <div class="project-item">
+            <div class="project-head">
+              <div class="item-title">示例</div>
+              <div class="item-meta">示例</div>
+            </div>
+            <p>示例</p>
+          </div>
+          <div class="project-item">
+            <div class="project-head">
+              <div class="item-title">示例</div>
+              <div class="item-meta">示例</div>
+            </div>
+            <p>示例</p>
+          </div>
+          <div class="project-item">
+            <div class="project-head">
+              <div class="item-title">示例</div>
+              <div class="item-meta">示例</div>
+            </div>
+            <p>示例</p>
+          </div>
+        </section>
+
+        <section id="publications" class="card section-card">
+          <h3>论文成果</h3>
+          <div class="pub-item">
+            <div class="pub-head">
+              <div class="item-title">示例</div>
+              <div class="item-meta">示例</div>
+            </div>
+            <div class="item-sub">示例</div>
+            <div class="item-meta">示例</div>
+            <div class="pub-links">
+              <a class="pub-link-btn" href="#">论文链接</a>
+              <a class="pub-link-btn" href="#">DOI链接</a>
+            </div>
+          </div>
+          <div class="pub-item">
+            <div class="pub-head">
+              <div class="item-title">示例</div>
+              <div class="item-meta">示例</div>
+            </div>
+            <div class="item-sub">示例</div>
+            <div class="item-meta">示例</div>
+            <div class="pub-links">
+              <a class="pub-link-btn" href="#">论文链接</a>
+              <a class="pub-link-btn" href="#">DOI链接</a>
+            </div>
+          </div>
+          <div class="pub-item">
+            <div class="pub-head">
+              <div class="item-title">示例</div>
+              <div class="item-meta">示例</div>
+            </div>
+            <div class="item-sub">示例</div>
+            <div class="item-meta">示例</div>
+            <div class="pub-links">
+              <a class="pub-link-btn" href="#">论文链接</a>
+              <a class="pub-link-btn" href="#">DOI链接</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="awards" class="card section-card">
+          <h3>获奖荣誉</h3>
+          <div class="awards-grid">
+            <div class="mini-card">
+              <h5>示例</h5>
+              <p>示例</p>
+            </div>
+            <div class="mini-card">
+              <h5>示例</h5>
+              <p>示例</p>
+            </div>
+            <div class="mini-card">
+              <h5>示例</h5>
+              <p>示例</p>
+            </div>
+            <div class="mini-card">
+              <h5>示例</h5>
+              <p>示例</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="skills" class="card section-card">
+          <h3>专业技能</h3>
+          <div class="skills">
+            <span class="skill-tag">示例</span>
+            <span class="skill-tag">示例</span>
+            <span class="skill-tag">示例</span>
+            <span class="skill-tag">示例</span>
+            <span class="skill-tag">示例</span>
+            <span class="skill-tag">示例</span>
+            <span class="skill-tag">示例</span>
+            <span class="skill-tag">示例</span>
+          </div>
+        </section>
+
+        <section id="service" class="card section-card">
+          <h3>学术服务</h3>
+          <p>示例</p>
+          <p>示例</p>
+          <p>示例</p>
+        </section>
+
+        <section id="contact" class="card section-card contact">
+          <h3>联系方式</h3>
+          <p><strong>邮箱：</strong>示例</p>
+          <p><strong>电话：</strong>示例</p>
+          <p><strong>地址：</strong>示例</p>
+          <p><strong>主页：</strong>示例</p>
+        </section>
+      </main>
+    </section>
+
+    <footer>
+      © 示例 · Academic Homepage
+    </footer>
+  </div>
+</body>
+</html>
